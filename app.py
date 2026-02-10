@@ -37,8 +37,10 @@ VARIABLES = [
      "min": 0, "max": 120, "step": 1, "default": 50, "group": "Demographics"},
     {"name": "sex", "label": "Sex", "type": "categorical",
      "options": ["Male", "Female"], "group": "Demographics"},
-    {"name": "bmi", "label": "BMI (kg/m\u00b2)", "type": "continuous",
-     "min": 10.0, "max": 80.0, "step": 0.1, "default": 25.0, "group": "Demographics"},
+    {"name": "height_in", "label": "Height (inches)", "type": "continuous",
+     "min": 36, "max": 96, "step": 1, "default": 68, "group": "Demographics"},
+    {"name": "weight_lb", "label": "Weight (lbs)", "type": "continuous",
+     "min": 50, "max": 600, "step": 1, "default": 170, "group": "Demographics"},
     # Vitals
     {"name": "gcs", "label": "Glasgow Coma Scale (3-15)", "type": "continuous",
      "min": 3, "max": 15, "step": 1, "default": 15, "group": "Vitals"},
@@ -76,7 +78,9 @@ VARIABLES = [
 def compute_prediction(inputs: dict) -> dict:
     age = float(inputs.get("age", 50))
     sex = inputs.get("sex", "Male")
-    bmi = float(inputs.get("bmi", 25.0))
+    height_in = float(inputs.get("height_in", 68))
+    weight_lb = float(inputs.get("weight_lb", 170))
+    bmi = (weight_lb / (height_in ** 2)) * 703
     gcs = float(inputs.get("gcs", 15))
     sbp = float(inputs.get("sbp", 120))
     hr = float(inputs.get("hr", 75))
